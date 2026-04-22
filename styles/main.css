@@ -1,0 +1,292 @@
+:root {
+    --accent-color: #800000;
+    --gradient-color: #f6bb73;
+    --light-menu: white;
+    --mid-menu: antiquewhite;
+    --dark-menu: black;
+}
+
+/* reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* default styles */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 100%;
+    width: 95%;
+    max-width: 1024px;
+    margin: 0 auto;
+    border: 2px solid var(--accent-color);
+    line-height: 1.5;
+    background-color: white;
+}
+
+h1, h2, h3, p, ul, blockquote {
+    padding: .25em 0;
+}
+
+h1 {
+    font-size: 150%;
+}
+
+h2 {
+    font-size: 130%;
+    color: var(--accent-color);
+}
+
+h3 {
+    font-size: 105%;
+}
+
+a:hover,
+a:focus {
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+.large {
+    font-size: 125%;
+}
+
+/* header - mobile first */
+header {
+    line-height: 1.2;
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color);
+    background-image: linear-gradient(
+        30deg,
+        var(--gradient-color) 0%,
+        white 30%,
+        white 65%,
+        var(--gradient-color) 100%
+    );
+    padding: .5em 1em;
+}
+
+header img {
+    display: none;
+}
+
+header h2 {
+    font-size: 175%;
+    padding-top: .25em;
+}
+
+header h3 {
+    font-size: 130%;
+    font-style: italic;
+    padding-bottom: .5em;
+}
+
+/* main - mobile first */
+main {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 0 1em 1em;
+}
+
+section {
+    padding: 1em 0;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+section img {
+    float: right;
+    width: 100%;
+    max-width: 250px;
+    margin: 0 0 .5em 1em;
+}
+
+section ul {
+    margin-left: 1.25em;
+}
+
+blockquote {
+    font-style: italic;
+    padding-left: 1em;
+}
+
+aside {
+    padding-top: 1em;
+}
+
+aside img {
+    width: 75px;
+    max-width: 100%;
+    border: 3px double var(--accent-color);
+    border-radius: 10px;
+}
+
+.featured {
+    border-top: 2px solid var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding: .5em 0 1em;
+}
+
+.speaker h1 {
+    color: var(--accent-color);
+}
+
+.speaker h2 {
+    color: black;
+}
+
+.speaker p {
+    padding: .5em 0;
+}
+
+/* footer */
+footer {
+    background-color: var(--accent-color);
+}
+
+footer p {
+    text-align: center;
+    color: white;
+    padding: 1em 0;
+}
+
+/* normal desktop menu */
+.navbar {
+    clear: left;
+    background-color: var(--accent-color);
+}
+
+#nav_menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+#nav_menu > li {
+    position: relative;
+    flex: 1;
+    text-align: center;
+}
+
+#nav_menu > li > a {
+    display: block;
+    padding: 1em;
+    text-decoration: none;
+    color: var(--light-menu);
+    margin: 0 1px 2px 1px;
+}
+
+#nav_menu > li > a.current,
+#nav_menu > li > a:hover,
+#nav_menu > li > a:focus {
+    background-color: var(--mid-menu);
+    color: var(--dark-menu);
+}
+
+#nav_menu li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 200%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--accent-color);
+    z-index: 1000;
+}
+
+#nav_menu li ul li a {
+    display: block;
+    padding: 1em;
+    text-decoration: none;
+    color: var(--light-menu);
+    margin: 0 2px 2px 2px;
+    text-align: left;
+}
+
+#nav_menu li ul li a:hover,
+#nav_menu li ul li a:focus {
+    background-color: var(--mid-menu);
+    color: var(--dark-menu);
+}
+
+#nav_menu li:hover > ul {
+    display: block;
+}
+
+/* slicknav - mobile */
+.slicknav_menu {
+    display: none;
+    background: var(--accent-color);
+    padding: 0;
+}
+
+.slicknav_btn {
+    background: var(--accent-color);
+    margin: 0;
+    border-radius: 0;
+}
+
+.slicknav_nav {
+    background: var(--accent-color);
+}
+
+.slicknav_nav a {
+    color: white;
+}
+
+.slicknav_nav a:hover,
+.slicknav_nav a:focus {
+    background: var(--mid-menu);
+    color: black;
+    border-radius: 0;
+}
+
+.slicknav_nav .slicknav_row:hover,
+.slicknav_nav .slicknav_row:focus {
+    background: var(--mid-menu);
+    color: black;
+    border-radius: 0;
+}
+
+/* mobile menu / layout */
+@media only screen and (max-width: 767px) {
+    #nav_menu {
+        display: none;
+    }
+
+    .slicknav_menu {
+        display: block;
+    }
+}
+
+/* larger screens */
+@media only screen and (min-width: 768px) {
+    header {
+        text-align: left;
+    }
+
+    header img {
+        display: block;
+        float: left;
+        width: clamp(40px, 10%, 80px);
+        margin: .5em 1em .5em 0;
+    }
+
+    main {
+        flex-direction: row;
+    }
+
+    section {
+        flex-basis: 75%;
+        padding-left: .5em;
+        border-bottom: none;
+    }
+
+    aside {
+        flex-basis: 25%;
+        padding-right: .5em;
+    }
+}
